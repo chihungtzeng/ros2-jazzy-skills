@@ -1,13 +1,10 @@
-import math
-
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Temperature
 
-
-def valid_reading(celsius: float) -> bool:
-    return math.isfinite(celsius) and celsius >= -273.15
+from .reading import valid_reading
 
 
 class Monitor(Node):
@@ -32,7 +29,7 @@ def main(args=None) -> None:
             rclpy.spin(node)
         finally:
             node.destroy_node()
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         rclpy.try_shutdown()

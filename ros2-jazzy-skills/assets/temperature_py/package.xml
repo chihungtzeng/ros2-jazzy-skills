@@ -5,7 +5,6 @@
   <description>Read-only temperature monitor example</description>
   <maintainer email="maintainer@example.org">Example Maintainer</maintainer>
   <license>Apache-2.0</license>
-  <buildtool_depend>ament_python</buildtool_depend>
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>
   <test_depend>python3-pytest</test_depend>

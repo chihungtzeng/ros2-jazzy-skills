@@ -34,7 +34,8 @@ setup.py console_scripts and data_files against package.xml.
 ## Starter packages
 
 Copy one directory from the skill's assets into a fresh workspace src directory. Leave the parent COLCON_IGNORE in
-place. Check package names for collisions first.
+place. Copy the sibling `assets/LICENSE` into the package if retaining the Apache-2.0 license.
+Check package names for collisions first.
 
 | Directory | Build | Tests |
 | --- | --- | --- |
