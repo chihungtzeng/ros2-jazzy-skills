@@ -49,12 +49,17 @@ update manifests, targets, includes, module, resource marker, script paths, entr
 
 ## Tests
 
-In a clean isolated workspace, source the intended underlay. Example for both unmodified templates:
+In a clean isolated workspace, activate the intended ROS 2 underlay using the setup script for your shell.
+Build both unmodified templates:
 
-```bash
+```text
 colcon list
 colcon build --packages-up-to temperature_cpp temperature_py
-source install/setup.bash
+```
+
+Activate the workspace overlay using the setup script in `install/` for your shell. Then run the following checks:
+
+```text
 ros2 pkg executables temperature_cpp
 ros2 pkg executables temperature_py
 colcon test --packages-select temperature_cpp temperature_py --return-code-on-test-failure
@@ -70,4 +75,4 @@ individual GTest cases can both appear in totals.
   waits for discovery and callbacks, verify actual delivery, late join, incompatible QoS and shutdown. Test action
   cancellation and preemption where relevant. Avoid sleep-based assertions.
 - Rebuild and rerun per target. Record target-native results separately from cross-compilation. Measure resource
-  limits on the actual Jetson configuration only within authorized scope.
+  limits in the target environment only within authorized scope.

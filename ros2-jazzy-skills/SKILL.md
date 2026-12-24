@@ -1,9 +1,9 @@
 ---
 name: ros2-jazzy-skills
 description: >-
-  Develop, review, scaffold and debug ROS 2 Jazzy or Humble C++ and Python applications, ament packages, composable
-  nodes, QoS and colcon tests on Ubuntu x86_64 or NVIDIA Jetson Orin/Thor. Use for ROS 2 nodes, interfaces, launch
-  files and deployment compatibility.
+  Develop, review, debug, and test C++ and Python applications for ROS 2 Jazzy and Humble.
+  Use when creating ament packages or composable nodes, checking interfaces and launch files,
+  diagnosing QoS issues, verifying target compatibility, or running tests with colcon.
 ---
 
 # ROS 2 application development
@@ -14,12 +14,11 @@ description: >-
    Preserve the existing architecture, public names and behavior. Read
    [package conventions](references/conventions.md) when choosing layout, naming or templates. Explain large edits
    first.
-2. Identify the **target** separately from the build host. Check /etc/os-release, uname -m, ROS_DISTRO,
-   AMENT_PREFIX_PATH, selected RMW and ros2 pkg prefix for each relevant package. Use one distribution per clean shell
-   and separate build/install/log trees. Standard binary baselines are Humble on Ubuntu 22.04 and Jazzy on 24.04,
-   amd64 or arm64. Check [REP 2000](https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst) for other
-   combinations. On Orin/Thor record actual JetPack/L4T, host and container OS, arm64 libraries, CUDA/TensorRT and
-   driver compatibility when relevant. Never infer these from the board name.
+2. Identify the **target environment** separately from the build host. Verify the operating system and architecture
+   using tools available in each environment. Check ROS_DISTRO, AMENT_PREFIX_PATH, the selected RMW implementation,
+   and `ros2 pkg prefix` for each relevant package. Use one distribution per clean shell and separate build/install/log
+   trees. Consult [REP 2000](https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst) for the target
+   combination. Verify compatibility with the libraries, runtimes, and drivers the project requires.
 3. **Never invent an API, topic or message type. Never mix ROS 1 and ROS 2 APIs.** Trace each endpoint to source, IDL,
    launch/remap or an authorized graph. Use ros2 interface show with the exact pkg/msg/Type, pkg/srv/Type or
    pkg/action/Type. Check installed C++ headers, Python signatures and distro-specific documentation for every API in
@@ -28,11 +27,11 @@ description: >-
    explicitly. Exclude roscpp, rospy, catkin and ROS 1 parameter or latch APIs.
 4. Check package.xml **and** build dependencies on every package change. Match package name, build type, direct
    imports, headers, exported dependencies, runtime launch/plugins and test-only dependencies to CMake targets or
-   Python packaging. Verify installed resources and executable discovery. Check rosdep check --from-paths src
-   --ignore-src --rosdistro "$ROS_DISTRO" from the workspace when available. Investigate missing keys, overlay
-   shadowing and ABI mismatches. Prefer maintained public open-source packages with compatible licenses, ROS releases
-   and target binaries. Ask before adding dependencies. Never remove functionality, tests or assertions to make a
-   build pass.
+   Python packaging. Verify installed resources and executable discovery. When available, run
+   `rosdep check --from-paths src --ignore-src` in the workspace with the intended distribution active.
+   Investigate missing keys, overlay shadowing and ABI mismatches. Prefer maintained public open-source packages
+   with compatible licenses, ROS releases, and target binaries. Ask before adding dependencies. Never remove
+   functionality, tests or assertions to make a build pass.
 
 ## Safety boundary
 
@@ -67,8 +66,8 @@ deadlines and lifespan alone do not enforce application safety.
 Use relative names, namespaces and remaps for multiple robots. Keep callbacks short, bound worker queues, specify
 overload behavior and avoid synchronous waits on the same executor. Assign callback groups according to shared-state
 ownership and test races before enabling multithreading. Profile composition and intra-process transport against
-process isolation. Measure p95/p99 latency, memory, CPU, network and Jetson thermal throttling under realistic
-fan-out.
+process isolation. Measure p95/p99 latency, memory, CPU, and network usage under realistic fan-out.
+Check for thermal throttling when relevant to the target hardware.
 
 ## Verify and report
 
