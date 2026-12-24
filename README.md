@@ -1,8 +1,8 @@
 # ros2-jazzy-skills
 
-This skill guides Codex through inspecting your ROS 2 project before writing, reviewing, or testing C++ and Python
-code for your target distribution. It covers ROS 2 Jazzy and Humble and includes two subscriber node templates
-that you can build independently.
+This skill guides Codex through inspecting ROS 2 projects.
+It covers ROS 2 Jazzy and Humble and includes two subscriber node templates
+that people can build independently.
 
 The skill was generated with the following concepts in mind:
 - Architecture and coding style: Follow the project's naming, directory layout, and build conventions.
